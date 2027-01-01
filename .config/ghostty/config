@@ -11,8 +11,6 @@ font-family = "JetBrains Mono NL"
 macos-option-as-alt = true
 macos-non-native-fullscreen = visible-menu
 macos-titlebar-style = tabs
-window-height = 100
-window-width = 400
+mouse-hide-while-typing = true
 minimum-contrast = 5
-scrollback-limit = 10000000
 keybind = shift+enter=text:\n
