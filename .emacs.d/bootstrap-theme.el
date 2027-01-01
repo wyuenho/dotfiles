@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (deftheme bootstrap
   "Created 2024-10-25.")
 
