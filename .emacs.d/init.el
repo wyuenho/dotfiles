@@ -78,39 +78,24 @@ under `user-emacs-directory'.  If it exists, load it."
     :config (exec-path-from-shell-initialize)))
 
 ;; Install tree-sitter language grammars
-(when (treesit-available-p)
-  (setq treesit-language-source-alist
-        `((cmake "https://github.com/uyha/tree-sitter-cmake")
-          (dockerfile "https://github.com/camdencheek/tree-sitter-dockerfile")
-          (gomod "https://github.com/camdencheek/tree-sitter-go-mod")
-          (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
-          (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
-          (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
-          (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
-          (devicetree "https://github.com/joelspadin/tree-sitter-devicetree")
-          ,@(mapcar
-             (lambda (lang) (list lang (format "https://github.com/tree-sitter/tree-sitter-%s" lang)))
-             '(bash c c-sharp cpp css go java javascript json python ruby rust))))
-
-  (dolist (lang (mapcar 'car treesit-language-source-alist))
-    (let* ((lib-url (car (alist-get lang treesit-language-source-alist)))
-           (lib-name (concat
-                      "lib"
-                      (substring lib-url (1+ (string-match-p "/[^/]*$" lib-url)))
-                      module-file-suffix))
-           (lib-path (expand-file-name
-                      (file-name-concat
-                       user-emacs-directory "tree-sitter" lib-name))))
-      (when (or (not (treesit-language-available-p lang))
-                (not (file-exists-p lib-path))
-                (let ((mod-time (float-time
-                                 (file-attribute-modification-time
-                                  (file-attributes
-                                   lib-path)))))
-                  (> (- (float-time) mod-time) (* 60 60 24 90))))
-        (let ((noninteractive t))
-          (cl-flet ((y-or-n-p (prompt) t))
-            (treesit-install-language-grammar lang)))))))
+(setopt treesit-auto-install-grammar 'always
+        treesit-enabled-modes '(bash-ts-mode
+                                c++-ts-mode
+                                c-ts-mode
+                                cmake-ts-mode
+                                css-ts-mode
+                                dockerfile-ts-mode
+                                go-ts-mode
+                                js-ts-mode
+                                json-ts-mode
+                                python-ts-mode
+                                rust-ts-mode
+                                toml-ts-mode
+                                tsx-ts-mode
+                                typescript-ts-mode
+                                yaml-ts-mode))
+(add-to-list 'treesit-language-source-alist
+             '(devicetree "https://github.com/joelspadin/tree-sitter-devicetree"))
 
 ;; Turn off useless mode lighters
 (use-package delight
